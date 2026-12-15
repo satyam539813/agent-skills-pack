@@ -28,12 +28,13 @@ the `voicestudio` + `rtk` OpenCode integrations, then offers to launch
 VoiceStudio so you can accept the OmniVoice licence:
 
 ```bash
-git clone https://github.com/<username>/agent-skills-pack.git && cd agent-skills-pack && ./bootstrap.sh
+git clone https://github.com/satyam539813/agent-skills-pack.git && cd agent-skills-pack && ./bootstrap.sh
 ```
 
-(`<username>` = your GitHub name once this repo is pushed; from the
-tarball, extract it and run `./bootstrap.sh` the same way. Remote form,
-after pushing: `curl -fsSL https://raw.githubusercontent.com/<username>/agent-skills-pack/main/bootstrap.sh | bash -s -- https://github.com/<username>/agent-skills-pack.git`.)
+(No editing needed — copy, paste, done. From the tarball: extract it and
+run `./bootstrap.sh` the same way. Remote form, no clone first:
+`curl -fsSL https://raw.githubusercontent.com/satyam539813/agent-skills-pack/main/bootstrap.sh | bash`
+— the script clones this repo itself, no arguments required.)
 
 `bootstrap.sh` flags: `--no-deps` (skip --deps), `--skip-voice` (skip
 VoiceStudio), everything else forwards to `setup.sh` (`--dry-run`,
@@ -46,7 +47,7 @@ Gemini Omni / xAI TTS / MiniMax) and MuAPI (flux) models are remote APIs
 ### Linux / macOS / WSL / Git Bash (manual, step by step)
 
 ```bash
-git clone https://github.com/<your-username>/agent-skills-pack.git
+git clone https://github.com/satyam539813/agent-skills-pack.git
 cd agent-skills-pack
 
 ./setup.sh                # install all skills + RTK
@@ -61,7 +62,7 @@ and ask for e.g. *"make a 30-second opener for my app"*.
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/<your-username>/agent-skills-pack.git
+git clone https://github.com/satyam539813/agent-skills-pack.git
 cd agent-skills-pack
 powershell -ExecutionPolicy Bypass -File .\install.ps1            # all skills + RTK via winget
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -SkipRtk   # without RTK

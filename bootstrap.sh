@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # agent-skills-pack — ONE-COMMAND full setup (skills + RTK + VoiceStudio)
 #
-#   git clone https://github.com/<username>/agent-skills-pack.git && cd agent-skills-pack && ./bootstrap.sh
+#   git clone https://github.com/satyam539813/agent-skills-pack.git && cd agent-skills-pack && ./bootstrap.sh
 #
-# …or, after this repo is pushed, fetched remotely (pass YOUR repo URL):
-#   curl -fsSL https://raw.githubusercontent.com/<username>/agent-skills-pack/main/bootstrap.sh | bash -s -- https://github.com/<username>/agent-skills-pack.git
+# …or fetched remotely — no arguments, no editing, copy-paste and go:
+#   curl -fsSL https://raw.githubusercontent.com/satyam539813/agent-skills-pack/main/bootstrap.sh | bash
 #
 # What it does, in order:
 #   1. Prints the full plan: every skill, tool and AI model it will
@@ -67,13 +67,11 @@ if [ -f "${BASH_SOURCE[0]:-}" ] && [ -f "$(dirname "${BASH_SOURCE[0]}")/manifest
 fi
 
 if [ -z "$SCRIPT_DIR" ]; then
+  # Default: this repo. Override with AGENT_SKILLS_PACK_REPO=<url> or a
+  # first positional argument (e.g. a fork) if you ever need to.
   REPO_URL="${AGENT_SKILLS_PACK_REPO:-${1:-}}"
   case "${1:-}" in -*) ;; *) [ -n "${1:-}" ] && shift ;; esac
-  if [ -z "$REPO_URL" ]; then
-    echo "error: bootstrap.sh was run standalone (curl mode) but no repo URL was given." >&2
-    echo "usage: curl -fsSL <raw-url>/bootstrap.sh | bash -s -- https://github.com/<you>/agent-skills-pack.git" >&2
-    exit 2
-  fi
+  [ -n "$REPO_URL" ] || REPO_URL="https://github.com/satyam539813/agent-skills-pack.git"
   command -v git >/dev/null 2>&1 || { echo "error: git is required for curl mode" >&2; exit 1; }
   CLONE_DIR="$(mktemp -d)/agent-skills-pack"
   echo "Cloning $REPO_URL"
