@@ -12,7 +12,7 @@
 # Usage:
 #   ./setup.sh [--dry-run] [--force] [--skip-rtk] [--deps]
 #              [--only id1,id2] [--agents canonical,opencode,claude]
-#              [--install-voicestudio] [--skip-voice]
+#              [--install-voicestudio] [--skip-voice] [--skip-agents]
 #
 # Nothing here needs sudo. Re-running is safe: existing skills are kept
 # unless --force is given (then the old copy is moved to <id>.bak.<time>).
@@ -24,7 +24,7 @@ OPENCODE_DIR="$HOME/.config/opencode/skills"
 CLAUDE_DIR="$HOME/.claude/skills"
 
 DRY_RUN=0; FORCE=0; WITH_RTK=1; WITH_DEPS=0; ONLY=""; AGENTS="canonical,opencode,claude"
-INSTALL_VS=0; SKIP_VOICE=0
+INSTALL_VS=0; SKIP_VOICE=0; SKIP_AGENTS=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
@@ -33,6 +33,8 @@ while [ $# -gt 0 ]; do
     --deps) WITH_DEPS=1 ;;
     --install-voicestudio) INSTALL_VS=1 ;;
     --skip-voice) SKIP_VOICE=1 ;;
+    --skip-agents) SKIP_AGENTS=1 ;;
+    --install-agents) SKIP_AGENTS=0 ;;
     --only) ONLY="${2:?--only needs a comma list}"; shift ;;
     --agents) AGENTS="${2:?--agents needs a comma list}"; shift ;;
     -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
@@ -138,6 +140,31 @@ while IFS=$'\t' read -r id stype repo subpath ref; do
   if [ -f "$dest/SKILL.md" ]; then installed=$((installed+1)); echo "  installed -> $dest"; link_skill "$id"
   else warn "no SKILL.md after install (looked in $dest)"; failed=$((failed+1)); fi
 done < "$MANIFEST_TSV"
+
+# Split-load role agents (director/collector/voice-producer/builder/evaluator)
+# for orchestration/orchestrate.py — one specialised agent per job, so no
+# single model carries an entire production in its context. Installed into
+# the global OpenCode agents folder; the orchestrator also copies them into
+# each project dir, so this is belt-and-braces for interactive use.
+if [ "$LINK_OPENCODE" = 1 ] && [ "$SKIP_AGENTS" != 1 ] && [ -d "$PACK_DIR/orchestration/agents" ]; then
+  echo "== role agents (split-load orchestration)"
+  AGENTS_DIR="$HOME/.config/opencode/agents"
+  for f in "$PACK_DIR"/orchestration/agents/*.md; do
+    [ -e "$f" ] || continue
+    dest="$AGENTS_DIR/$(basename "$f")"
+    if [ "$DRY_RUN" = 1 ]; then
+      echo "  [dry-run] install agent $dest"
+    elif [ -e "$dest" ] && cmp -s "$f" "$dest"; then
+      echo "  agent up to date: $dest"
+    elif [ -e "$dest" ] && [ "$FORCE" != 1 ]; then
+      echo "  agent exists (kept; --force to replace): $dest"
+    else
+      mkdir -p "$AGENTS_DIR"
+      [ -e "$dest" ] && mv "$dest" "$dest.bak.$(date +%s)"
+      cp "$f" "$dest" && echo "  agent installed: $dest"
+    fi
+  done
+fi
 
 # fingerprint/swipe-graph upstream also ships two tiny wrapper commands.
 for cmd in fingerprint swipe; do

@@ -166,6 +166,39 @@ command", you installed the wrong one.
 
 ---
 
+## Multi-model orchestration — split the load, save tokens per model
+
+Instead of one model doing everything (deciding, collecting, voicing,
+building — all in one ever-growing context), `orchestration/orchestrate.py`
+runs **one specialised model per stage**, each in a fresh isolated
+session, handing off **files, not chat history**:
+
+| Stage | Role | Model choice | Output |
+|---|---|---|---|
+| 1 | Director | your **strongest** model | `brief.md` + `script.json` |
+| 2 | Collector | your **cheapest/fast** model (+ code fetches the images) | `assets.json` → `frames/` |
+| 3 | Voice | **no LLM** — code calls local VoiceStudio (OmniVoice) | `audio/vo/*.wav` + durations |
+| 4 | Builder | strong coding model, or pure-code ffmpeg | `index.html` or `final/film.mp4` |
+| 5 | Evaluator | **vision** model (different family than builder ideally) | `qc_report.json` scores + verdict |
+
+The evaluator first gets free code measurements (loudness, silences,
+sync drift, a contact sheet) and judges from those plus one sheet
+image; failures route back to the **owning stage only** (`--fix-loops`),
+so a voice flaw never respents script/collector tokens. Per-role token
+use is printed at the end and saved to the project's `usage.json`.
+
+```bash
+cp orchestration/models.example.json orchestration/models.json   # set your 4 model ids (`opencode models`)
+python3 orchestration/orchestrate.py --topic "How container ports work" --length 60
+python3 orchestration/orchestrate.py --topic "..." --builder-mode ffmpeg   # zero builder-LLM cost
+python3 orchestration/orchestrate.py --project-dir ~/agent-projects/<proj> --from-stage voice  # iterate one stage
+```
+
+Full design, handoff schemas and token rationale:
+**[orchestration/README.md](orchestration/README.md)**. `setup.sh`
+installs the role agents into `~/.config/opencode/agents/`
+(`--skip-agents` to opt out).
+
 ## Per-skill setup notes
 
 Most skills are pure instructions (`SKILL.md` + references) and work the
@@ -243,6 +276,11 @@ manifest.json      machine-readable skill list the installers consume
 bootstrap.sh       one-command full setup: prints the model plan, then runs setup.sh --deps --install-voicestudio (also works via curl)
 setup.sh           Linux/macOS installer (flags in --help)
 install.ps1        Windows installer (mirrors setup.sh; copy-based)
+orchestration/
+  orchestrate.py   split-load multi-model pipeline (director/collector/voice/builder/evaluator)
+  agents/          the four role-agent definitions setup.sh installs
+  models.example.json  per-role model ids (copy to models.json and edit)
+  README.md        design: roles, token economy, quality gates
 scripts/
   build_pack.py    regenerate manifest.json / CATALOG.md / vendored/
 vendored/          the 7 skills that cannot be re-cloned (see catalog)

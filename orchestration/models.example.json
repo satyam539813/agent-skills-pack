@@ -1,0 +1,20 @@
+{
+  "_comment": "Copy this file to models.json (next to orchestrate.py) and edit the three model ids for YOUR machine. Source of truth for names on this machine: `opencode models`. Any provider/model id OpenCode accepts works. Omit a role (or delete models.json) to use OpenCode's default model for that stage. CLI flags (--director-model etc.) and env vars (ORCH_DIRECTOR_MODEL, ORCH_COLLECTOR_MODEL, ORCH_BUILDER_MODEL) override this file. The voice stage never uses an LLM: it is code calling the local VoiceStudio (OmniVoice) REST API, i.e. 0 LLM tokens.",
+  "_tier_guide": {
+    "director": "STRONGEST available model — script quality decides the film. Spend tokens here.",
+    "collector": "CHEAPEST fast model — mechanical prompt-writing from an existing script. Small replies only.",
+    "builder": "STRONG coding model — builds the animation/assembly from finished inputs. (ffmpeg builder mode needs no model at all.)",
+    "evaluator": "VISION-capable model (sees the contact sheet/frames) — independent QC judge. Different model family from the builder is ideal so it does not share the builder's blind spots."
+  },
+  "_examples_from_authors_machine": {
+    "director": "opencode/muse-ember-1.1-free",
+    "collector_cheap_free": "opencode/deepseek-v4.1-flash-free",
+    "collector_cheap_paid": "openrouter/~deepseek/deepseek-flash-latest",
+    "builder_strong": "openrouter/~anthropic/claude-sonnet-latest",
+    "builder_alt": "openrouter/~google/gemini-pro-latest"
+  },
+  "director": "opencode/muse-ember-1.1-free",
+  "collector": "opencode/deepseek-v4.1-flash-free",
+  "builder": "openrouter/~anthropic/claude-sonnet-latest",
+  "evaluator": "openrouter/~google/gemini-pro-latest"
+}

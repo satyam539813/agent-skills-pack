@@ -39,6 +39,8 @@ print_plan() {
    * Seedream 5.0 Pro .................. vox-explainer keyframes 🔑 ATLASCLOUD_API_KEY
    * Gemini Omni Flash ................. vox-explainer animation
    * MiniMax Music 2.6 ................. vox-explainer music
+   * Evaluator/QC (vision model) ....... scores finished video + voice
+     in orchestration/orchestrate.py; your configured model, no download
    * MuAPI flux-schnell (default) ...... mediastudio images 🔑 MUAPI_API_KEY
      (alt: flux-dev, seedream-5.0-flash, nano-banana, qwen-image;
       free fallback: Pollinations, no key, ~45s/image + watermark)
@@ -46,6 +48,8 @@ print_plan() {
      numpy/Pillow; the remaining skills are instructions + scripts.
  TOOLS / DOWNLOADS
    * 39 skills: 32 cloned from upstream GitHub repos + 7 vendored here
+   * 5 role agents (director/collector/voice-producer/builder/evaluator)
+     -> ~/.config/opencode/agents for split-load orchestration
    * RTK (Rust Token Killer) binary .... latest release via upstream
      install.sh -> ~/.local/bin/rtk + OpenCode plugin + Claude hook
    * VoiceStudio AppImage .............. ~190 MB, latest release from
