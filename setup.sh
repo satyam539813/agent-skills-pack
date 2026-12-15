@@ -12,6 +12,7 @@
 # Usage:
 #   ./setup.sh [--dry-run] [--force] [--skip-rtk] [--deps]
 #              [--only id1,id2] [--agents canonical,opencode,claude]
+#              [--install-voicestudio] [--skip-voice]
 #
 # Nothing here needs sudo. Re-running is safe: existing skills are kept
 # unless --force is given (then the old copy is moved to <id>.bak.<time>).
@@ -23,12 +24,15 @@ OPENCODE_DIR="$HOME/.config/opencode/skills"
 CLAUDE_DIR="$HOME/.claude/skills"
 
 DRY_RUN=0; FORCE=0; WITH_RTK=1; WITH_DEPS=0; ONLY=""; AGENTS="canonical,opencode,claude"
+INSTALL_VS=0; SKIP_VOICE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
     --force) FORCE=1 ;;
     --skip-rtk) WITH_RTK=0 ;;
     --deps) WITH_DEPS=1 ;;
+    --install-voicestudio) INSTALL_VS=1 ;;
+    --skip-voice) SKIP_VOICE=1 ;;
     --only) ONLY="${2:?--only needs a comma list}"; shift ;;
     --agents) AGENTS="${2:?--agents needs a comma list}"; shift ;;
     -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
@@ -145,6 +149,69 @@ for cmd in fingerprint swipe; do
     fi
   fi
 done
+
+# VoiceStudio: the local TTS engine behind the mediastudio skill (voice
+# generation + voice cloning/design). The app itself is not vendored in
+# this repo (189MB AppImage, own licence) — setup can download the latest
+# upstream release on request, checks whether it is running on :3900, and
+# registers its MCP server in the OpenCode config (with a backup).
+if [ "$SKIP_VOICE" != 1 ]; then
+  echo "== VoiceStudio (mediastudio voice generation)"
+  VS_BIN="$(command -v VoiceStudio || true)"
+  [ -n "$VS_BIN" ] || { [ -x "$HOME/.local/bin/VoiceStudio" ] && VS_BIN="$HOME/.local/bin/VoiceStudio"; }
+  if [ "$INSTALL_VS" = 1 ] && [ -z "$VS_BIN" ]; then
+    if [ "$DRY_RUN" = 1 ]; then
+      echo "  [dry-run] download latest VoiceStudio AppImage from github.com/debpalash/VoiceStudio -> ~/.local/bin/VoiceStudio"
+    else
+      VS_URL="$(curl -fsSL https://api.github.com/repos/debpalash/VoiceStudio/releases/latest 2>/dev/null \
+        | python3 -c 'import json,sys; d=json.load(sys.stdin); a=[x for x in d.get("assets",[]) if x["name"].endswith(".AppImage") and "x86_64" in x["name"]]; print(a[0]["browser_download_url"] if a else "")' || true)"
+      if [ -n "$VS_URL" ]; then
+        echo "  downloading VoiceStudio AppImage (~190MB) from $VS_URL"
+        mkdir -p "$HOME/.local/bin"
+        curl -fL "$VS_URL" -o "$HOME/.local/bin/VoiceStudio" && chmod +x "$HOME/.local/bin/VoiceStudio" \
+          && VS_BIN="$HOME/.local/bin/VoiceStudio" \
+          || warn "VoiceStudio download failed — install manually: https://github.com/debpalash/VoiceStudio/releases/latest"
+      else
+        warn "could not find a Linux x86_64 AppImage in the latest VoiceStudio release — install manually: https://github.com/debpalash/VoiceStudio/releases/latest"
+      fi
+    fi
+  fi
+  [ -n "$VS_BIN" ] && echo "  VoiceStudio binary: $VS_BIN" \
+    || warn "VoiceStudio not found. mediastudio voice needs it: https://voicestudio.sh (re-run with --install-voicestudio to download the AppImage)"
+  VS_UP=0
+  if command -v curl >/dev/null 2>&1; then
+    VS_CODE="$(curl -s -o /dev/null -w '%{http_code}' -m 3 http://127.0.0.1:3900/ || true)"
+    [ -n "$VS_CODE" ] && [ "$VS_CODE" != "000" ] && VS_UP=1
+  fi
+  if [ "$VS_UP" = 1 ]; then echo "  VoiceStudio server responding on 127.0.0.1:3900"
+  else warn "VoiceStudio server not responding on 127.0.0.1:3900 — launch the app once and accept the OmniVoice model licence in its Model Catalogue"; fi
+  if [ "$LINK_OPENCODE" = 1 ]; then
+    if [ "$DRY_RUN" = 1 ]; then
+      echo "  [dry-run] register voicestudio MCP server in ~/.config/opencode/opencode.json (with backup)"
+    else
+      python3 - <<'PY' || warn "could not register voicestudio MCP server in OpenCode config (add http://127.0.0.1:3900/mcp manually)"
+import json, pathlib, shutil
+cfg = pathlib.Path.home() / ".config" / "opencode" / "opencode.json"
+cfg.parent.mkdir(parents=True, exist_ok=True)
+data = {}
+if cfg.is_file():
+    data = json.loads(cfg.read_text() or "{}")
+    shutil.copy2(cfg, str(cfg) + ".bak-agent-skills-pack")
+mcp = data.get("mcp")
+if isinstance(mcp, dict) and isinstance(mcp.get("servers"), dict):
+    servers = mcp["servers"]
+elif isinstance(mcp, dict) and mcp and all(isinstance(v, dict) for v in mcp.values()):
+    servers = mcp
+else:
+    data["mcp"] = {"servers": {}}
+    servers = data["mcp"]["servers"]
+servers.setdefault("voicestudio", {"type": "remote", "url": "http://127.0.0.1:3900/mcp"})
+cfg.write_text(json.dumps(data, indent=2) + "\n")
+print("  OpenCode MCP: voicestudio -> http://127.0.0.1:3900/mcp (backup: opencode.json.bak-agent-skills-pack)")
+PY
+    fi
+  fi
+fi
 
 if [ "$WITH_DEPS" = 1 ] && [ "$DRY_RUN" != 1 ]; then
   echo "== optional dependencies"

@@ -68,7 +68,7 @@ VENDORED = {
     "threejs": (".claude/skills/threejs", "https://github.com/gamedev-skills/awesome-gamedev-agent-skills", "Apache-2.0"),
     "video-decompiler": (".claude/skills/video-decompiler", "https://github.com/JimGHTB12/video-decompiler", "MIT (library/ assets: see vendored NOTICE)"),
     "grok-cli": (".config/opencode/skills/grok-cli", "local/personal — wraps the local `grok` CLI", "personal"),
-    "mediastudio": (".config/opencode/skills/mediastudio", "local/personal — needs the author's ~/Downloads/mediastudio project + VoiceStudio/MuAPI", "personal"),
+    "mediastudio": (".config/opencode/skills/mediastudio", "local/personal — skill text + pipeline code (vendored into pipeline/ from ~/Downloads/mediastudio); needs VoiceStudio (https://github.com/debpalash/VoiceStudio) and MuAPI or the free Pollinations backend", "personal"),
     "ultimate-video-editor": (".config/opencode/skills/ultimate-video-editor", "local copy, no single upstream found", "see vendored folder"),
 }
 
@@ -77,6 +77,51 @@ VENDORED = {
 PACKIGNORE = {
     "claude-drawing-skill": ["examples/*.jpg", "examples/*.gif"],
 }
+
+# mediastudio's automation is a separate project on the author's machine
+# (~/Downloads/mediastudio). Its three source files are vendored into
+# vendored/mediastudio/pipeline/ and the SKILL.md copy is patched to point
+# at pipeline/ instead of the author's absolute path. The VoiceStudio app
+# itself is NOT vendored (189MB AppImage, own licence) — setup.sh can
+# download it from upstream on request (--install-voicestudio).
+MEDIASTUDIO_PROJECT = "Downloads/mediastudio"
+MEDIASTUDIO_FILES = ["run_pipeline.py", "compose.py", "README.md"]
+
+
+def vendor_mediastudio_pipeline(home: Path, dst: Path) -> None:
+    src_dir = home / MEDIASTUDIO_PROJECT
+    out = dst / "pipeline"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in MEDIASTUDIO_FILES:
+        f = src_dir / name
+        if f.is_file():
+            shutil.copy2(f, out / name)
+        else:
+            print(f"WARN mediastudio pipeline file missing, skipping: {f}")
+    patches = [
+        ("The automation lives in `~/Downloads/mediastudio/`:",
+         "The automation lives in the `pipeline/` folder next to this file\n"
+         "(vendored with this skill in agent-skills-pack; the author's\n"
+         "original copy is at `~/Downloads/mediastudio/`):"),
+        ("python3 ~/Downloads/mediastudio/run_pipeline.py",
+         "python3 <this-skill-dir>/pipeline/run_pipeline.py"),
+        ("~/Downloads/mediastudio/\n├── runs/", "<pipeline-dir>/\n├── runs/"),
+    ]
+    skill_md = dst / "SKILL.md"
+    if skill_md.is_file():
+        txt = skill_md.read_text(errors="ignore")
+        for old, new in patches:
+            txt = txt.replace(old, new)
+        skill_md.write_text(txt)
+    pipe_readme = out / "README.md"
+    if pipe_readme.is_file():
+        txt = pipe_readme.read_text(errors="ignore")
+        txt = txt.replace("python3 ~/Downloads/mediastudio/run_pipeline.py",
+                          "python3 pipeline/run_pipeline.py")
+        txt = txt.replace("python3 ~/Downloads/mediastudio/compose.py",
+                          "python3 pipeline/compose.py")
+        pipe_readme.write_text(txt)
+
 
 # Grok's own synced skill: present on the author's machine, not portable.
 BUILTIN_EXCLUDED = {
@@ -194,6 +239,8 @@ def main() -> int:
             if dst.exists():
                 shutil.rmtree(dst)
             shutil.copytree(src, dst, ignore=IGNORE)
+            if sid == "mediastudio":
+                vendor_mediastudio_pipeline(home, dst)
             print(f"vendored {sid}: {src} -> {dst}")
 
     manifest = {

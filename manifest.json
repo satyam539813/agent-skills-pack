@@ -271,7 +271,7 @@
       "repo": "",
       "subpath": ".",
       "ref": "",
-      "notes": "vendored from .config/opencode/skills/mediastudio; upstream: local/personal \u2014 needs the author's ~/Downloads/mediastudio project + VoiceStudio/MuAPI; licence: personal",
+      "notes": "vendored from .config/opencode/skills/mediastudio; upstream: local/personal \u2014 skill text + pipeline code (vendored into pipeline/ from ~/Downloads/mediastudio); needs VoiceStudio (https://github.com/debpalash/VoiceStudio) and MuAPI or the free Pollinations backend; licence: personal",
       "name": "mediastudio",
       "description": "Generate a narrated short video from a user prompt by running VoiceStudio TTS and MuAPI / Open Generative AI image generation in parallel, then composing the result with ffmpeg."
     },

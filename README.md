@@ -56,6 +56,8 @@ nothing else. Everything per-skill is listed in
 | `--skip-rtk` | Don't install/configure RTK. |
 | `--deps` | Also install optional dependencies: `numpy`+`Pillow` for `claude-drawing`, `puppeteer` for `bang-motion`'s snapshot/MP4-export scripts. |
 | `--agents canonical,opencode,claude` | Which agent folders to link into (default: all three). |
+| `--install-voicestudio` | Download the latest VoiceStudio AppImage (Linux x86_64, ~190 MB) to `~/.local/bin/VoiceStudio` if missing — the local TTS/voice-cloning engine behind `mediastudio`. Also registers its MCP server in OpenCode. |
+| `--skip-voice` | Skip the VoiceStudio check/MCP registration entirely. |
 | `SKILLS_CANONICAL=/path` (env) | Override the canonical skills directory (default `~/.agents/skills`). |
 
 Re-running the installer is safe and idempotent: existing skills are kept
@@ -156,12 +158,14 @@ moment the agent restarts. These need more:
 | `bevy` / `blender` / `threejs` | Nothing (guidance + examples). Blender's scripts need Blender 5.2+ inside Blender/MCP. | Vendored repackaged bundles; original licences in each folder (`LICENSE`, `NOTICE` for threejs). |
 | `media-use`, `hyperframes*`, `reverse-any-video`, `style-sampling` | HyperFrames CLI/toolchain per those skills' own docs. | From `heygen-com/hyperframes`. |
 | `showtime` | See upstream (`FavioVazquez/showtime`). | |
-| `mediastudio` | **Personal skill.** Wraps the author's local `~/Downloads/mediastudio/` project with VoiceStudio (local TTS server) and MuAPI image generation. | Vendored for portability of the *skill text*; the pipeline code and servers are not in this repo and must be recreated/repointed. Treat as a template. |
+| `mediastudio` | **Personal skill, now complete in this pack** — `vendored/mediastudio/pipeline/` contains the actual automation (`run_pipeline.py`, `compose.py`, its README; outputs/runs excluded). Pipeline: VoiceStudio TTS ∥ MuAPI image generation → ffmpeg MP4. **Voice generation needs the VoiceStudio app** (local TTS + voice cloning/design, [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio), [voicestudio.sh](https://voicestudio.sh)): the setup script checks for it and registers its MCP server (`http://127.0.0.1:3900/mcp`, backup made) in the OpenCode config; pass `--install-voicestudio` to download the latest Linux AppImage (~190 MB) to `~/.local/bin/VoiceStudio`, or `--skip-voice` to skip the check. Launch the app once and accept the OmniVoice model licence in its Model Catalogue. Image backend: MuAPI (`MUAPI_API_KEY` env, or the `muapi` MCP config — never commit either) with automatic fallback to the free, keyless Pollinations tier; optional `POLLINATIONS_TOKEN` removes its rate limit. |
 | `grok-cli` | The local `grok` CLI (xAI) installed and logged in. | Personal wrapper skill; vendored as-is. |
 | `loop` | — | Grok built-in; **not installed** by this pack. |
 
 Environment variables used across skills: `ATLASCLOUD_API_KEY` (vox),
-`RAEA_TOKEN` (fingerprint/swipe), `INKPAINT_FONT` (claude-drawing titles).
+`MUAPI_API_KEY` (mediastudio paid images; its free Pollinations fallback
+needs none, optional `POLLINATIONS_TOKEN`), `RAEA_TOKEN` (fingerprint/swipe),
+`INKPAINT_FONT` (claude-drawing titles).
 **This pack contains no secrets.** In particular, agent config files
 (`~/.config/opencode/opencode.json`, MCP tokens, …) are never copied —
 set those up per-tool on the new machine.

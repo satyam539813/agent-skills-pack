@@ -8,7 +8,9 @@ description: Generate a narrated short video from a user prompt by running Voice
 Use this skill when the user wants a video, visual story, narrated clip, or any
 combined audio+image output from a prompt.
 
-The automation lives in `~/Downloads/mediastudio/`:
+The automation lives in the `pipeline/` folder next to this file
+(vendored with this skill in agent-skills-pack; the author's
+original copy is at `~/Downloads/mediastudio/`):
 
 - `run_pipeline.py` — runs VoiceStudio TTS and MuAPI image generation in parallel
   and composes the final MP4. This is the default path.
@@ -39,7 +41,7 @@ The automation lives in `~/Downloads/mediastudio/`:
    600000 ms for 6+. Use the shell tool with that `timeout`:
 
    ```bash
-   python3 ~/Downloads/mediastudio/run_pipeline.py \
+   python3 <this-skill-dir>/pipeline/run_pipeline.py \
      --prompt "<original prompt>" \
      --narration "<narration>" \
      --shots "<shot 1>" \
@@ -104,7 +106,7 @@ For one-offs, call the MCP tools directly instead of the pipeline:
 ## Output layout
 
 ```
-~/Downloads/mediastudio/
+<pipeline-dir>/
 ├── runs/<timestamp>-<slug>/{spec.json,result.json,assets/}
 └── outputs/<timestamp>-<slug>.mp4
 ```

@@ -15,6 +15,7 @@ param(
   [string[]]$Only = @(),
   [switch]$Force,
   [switch]$SkipRtk,
+  [switch]$InstallVoiceStudio,
   [switch]$Link,
   [switch]$DryRun
 )
@@ -68,5 +69,33 @@ if (-not $SkipRtk) {
     else { winget install --id rtk-ai.rtk -e --accept-source-agreements --accept-package-agreements }
   }
   if ((Get-Command rtk -ErrorAction SilentlyContinue) -and -not $DryRun) { rtk init -g --opencode --auto-patch }
+}
+Write-Host '== VoiceStudio (mediastudio voice generation)'
+$vsUp = Test-NetConnection -ComputerName 127.0.0.1 -Port 3900 -InformationLevel Quiet -WarningAction SilentlyContinue
+if ($vsUp) {
+  Write-Host '  VoiceStudio server responding on 127.0.0.1:3900'
+} else {
+  Write-Host '  WARN: VoiceStudio (local TTS / voice cloning) is not running on 127.0.0.1:3900.'
+  Write-Host '        Install it from https://github.com/debpalash/VoiceStudio/releases/latest and launch it once'
+  Write-Host '        (accept the OmniVoice model licence in its Model Catalogue). The -InstallVoiceStudio switch'
+  Write-Host '        only opens the releases page on Windows (no direct-download asset is assumed).'
+}
+if ($InstallVoiceStudio) { Start-Process 'https://github.com/debpalash/VoiceStudio/releases/latest' }
+# Register the voicestudio MCP server in the OpenCode config (backup first).
+$cfgPath = Join-Path $HOME '.config\opencode\opencode.json'
+if (-not $DryRun) {
+  $cfg = @{}
+  if (Test-Path $cfgPath) {
+    Copy-Item $cfgPath "$cfgPath.bak-agent-skills-pack" -Force
+    $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json -AsHashtable
+  }
+  if (-not $cfg.mcp) { $cfg.mcp = @{} }
+  if ($cfg.mcp.servers) { $servers = $cfg.mcp.servers }
+  elseif ($cfg.mcp.Count -gt 0) { $servers = $cfg.mcp }
+  else { $cfg.mcp.servers = @{}; $servers = $cfg.mcp.servers }
+  if (-not $servers.voicestudio) { $servers.voicestudio = @{ type = 'remote'; url = 'http://127.0.0.1:3900/mcp' } }
+  New-Item -ItemType Directory -Force -Path (Split-Path $cfgPath) | Out-Null
+  $cfg | ConvertTo-Json -Depth 10 | Set-Content $cfgPath
+  Write-Host "  OpenCode MCP: voicestudio registered in $cfgPath (backup: .bak-agent-skills-pack)"
 }
 Write-Host 'Done. Restart OpenCode / Claude Code. vox-explainer needs $env:ATLASCLOUD_API_KEY.'
