@@ -18,7 +18,32 @@ Clone this repo on a new machine, run the setup script, restart your agent. Done
 
 ## Quick start
 
-### Linux / macOS / WSL / Git Bash
+### ⭐ One command — the entire setup (skills + RTK + VoiceStudio)
+
+With OpenCode already installed, this single terminal command does
+everything: prints the full plan (**which models it installs/configures** —
+local OmniVoice via VoiceStudio vs. remote Atlas/MuAPI models), installs
+all 39 skills, RTK, the VoiceStudio AppImage, and optional deps, registers
+the `voicestudio` + `rtk` OpenCode integrations, then offers to launch
+VoiceStudio so you can accept the OmniVoice licence:
+
+```bash
+git clone https://github.com/<username>/agent-skills-pack.git && cd agent-skills-pack && ./bootstrap.sh
+```
+
+(`<username>` = your GitHub name once this repo is pushed; from the
+tarball, extract it and run `./bootstrap.sh` the same way. Remote form,
+after pushing: `curl -fsSL https://raw.githubusercontent.com/<username>/agent-skills-pack/main/bootstrap.sh | bash -s -- https://github.com/<username>/agent-skills-pack.git`.)
+
+`bootstrap.sh` flags: `--no-deps` (skip --deps), `--skip-voice` (skip
+VoiceStudio), everything else forwards to `setup.sh` (`--dry-run`,
+`--only`, `--agents`, …). **Models, honestly:** the only ML model
+downloaded locally is the app's OmniVoice inside VoiceStudio (triggered
+by your licence acceptance on first launch); Atlas Cloud (Seedream /
+Gemini Omni / xAI TTS / MiniMax) and MuAPI (flux) models are remote APIs
+— configured, not installed.
+
+### Linux / macOS / WSL / Git Bash (manual, step by step)
 
 ```bash
 git clone https://github.com/<your-username>/agent-skills-pack.git
@@ -214,6 +239,7 @@ human-readable record of where each skill came from. Repackaged bundles
 README.md          this file
 CATALOG.md         generated table of all 40 skills (source, description)
 manifest.json      machine-readable skill list the installers consume
+bootstrap.sh       one-command full setup: prints the model plan, then runs setup.sh --deps --install-voicestudio (also works via curl)
 setup.sh           Linux/macOS installer (flags in --help)
 install.ps1        Windows installer (mirrors setup.sh; copy-based)
 scripts/

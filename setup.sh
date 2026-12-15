@@ -178,6 +178,7 @@ if [ "$SKIP_VOICE" != 1 ]; then
   fi
   [ -n "$VS_BIN" ] && echo "  VoiceStudio binary: $VS_BIN" \
     || warn "VoiceStudio not found. mediastudio voice needs it: https://voicestudio.sh (re-run with --install-voicestudio to download the AppImage)"
+  echo "  model: OmniVoice (k2-fsa/OmniVoice) — downloaded by the VoiceStudio app on first launch after you accept its licence in Model Catalogue (this script does not download the model)"
   VS_UP=0
   if command -v curl >/dev/null 2>&1; then
     VS_CODE="$(curl -s -o /dev/null -w '%{http_code}' -m 3 http://127.0.0.1:3900/ || true)"
