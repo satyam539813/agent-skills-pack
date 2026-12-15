@@ -1,0 +1,419 @@
+{
+  "pack": "agent-skills-pack",
+  "description": "Portable installer pack for the author's AI coding-agent skills (OpenCode / Claude Code / generic Agents).",
+  "agents": {
+    "canonical": "~/.agents/skills",
+    "linked": [
+      "~/.config/opencode/skills",
+      "~/.claude/skills"
+    ]
+  },
+  "packignore": {
+    "claude-drawing-skill": [
+      "examples/*.jpg",
+      "examples/*.gif"
+    ]
+  },
+  "skills": [
+    {
+      "id": "animated-infographic",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/animated-infographic",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "animated-infographic",
+      "description": "This skill should be used when the user asks to \"make an animated infographic\", \"create an infographic video\", \"build an infographic animation\", \"animate an explainer infographic\",\u2026"
+    },
+    {
+      "id": "animation-principles",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/animation-principles",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "animation-principles",
+      "description": "This skill should be used when the user asks to \"make this animation feel natural\", \"fix motion that feels stiff/floaty/cheap\", \"my animation looks robotic\", \"choose an easing curv\u2026"
+    },
+    {
+      "id": "bang-motion",
+      "source_type": "github",
+      "repo": "https://github.com/bangtutorial/bang-motion.git",
+      "subpath": ".",
+      "ref": "",
+      "notes": "v1.19.0; optional puppeteer deps",
+      "name": "bang-motion",
+      "description": "Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 16:9 atau 9:16) memakai HTML + CSS + GSA\u2026"
+    },
+    {
+      "id": "bb-video",
+      "source_type": "github",
+      "repo": "https://github.com/BubbleBrainBB/BB-Video.git",
+      "subpath": "skills/bb-video",
+      "ref": "",
+      "notes": "author installed from a local clone (~/Downloads/BB-Video); upstream mapped manually",
+      "name": "bb-video",
+      "description": "'Code-made videos (mp4, 16:9 / 9:16 / 1:1): narrated explainers and beat-synced promos for sites / apps\u2026"
+    },
+    {
+      "id": "bevy",
+      "source_type": "vendored",
+      "repo": "https://github.com/chrisgliddon/bevy-skills",
+      "subpath": ".",
+      "ref": "",
+      "notes": "vendored from .claude/skills/bevy; upstream: https://github.com/chrisgliddon/bevy-skills; licence: MIT",
+      "name": "bevy",
+      "description": "Bevy 0.20 engine work in Rust: the app and ECS, rendering and PBR materials, WESL shaders, cameras and tonemapping, particles, animation, assets, UI, physics, profiling, and moving\u2026"
+    },
+    {
+      "id": "blender",
+      "source_type": "vendored",
+      "repo": "https://github.com/EL4CTEO/blender-skills",
+      "subpath": ".",
+      "ref": "",
+      "notes": "vendored from .claude/skills/blender; upstream: https://github.com/EL4CTEO/blender-skills; licence: MIT",
+      "name": "blender",
+      "description": "Blender 5.2+ work driven by an agent, in Python (bpy) over the Blender MCP or headless: modeling, sculpting, retopology and UVs, PBR materials and texture baking, character rigging\u2026"
+    },
+    {
+      "id": "chart-animation",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/chart-animation",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "chart-animation",
+      "description": "This skill should be used when the user asks to \"make a bar chart race\", \"turn a CSV into a video\", \"make a motion graphic from these numbers/percentages/statistics\" (any short vid\u2026"
+    },
+    {
+      "id": "cinema-dna-21x9x3",
+      "source_type": "github",
+      "repo": "https://github.com/dacnay816y62-hub/cinema-dna-21x9x3.git",
+      "subpath": ".",
+      "ref": "",
+      "notes": "",
+      "name": "cinema-dna-21x9x3",
+      "description": "\u68b5\u60f3\u7f8e\u5b66 CINEMA DNA \u7684\u7535\u5f71\u611f\u56fe\u50cf\u751f\u6210\u4e0e\u89c6\u9891\u751f\u6210\u524d\u671f\u5bfc\u6f14\u578b Skill\uff1a\u5c06\u5267\u60c5\u6216\u53c2\u8003\u56fe\u8f6c\u4e3a\u7535\u5f71\u9759\u5e27\u3001\u4e09\u8054/\u4e5d\u955c\u5206\u955c\u3001\u8fd0\u955c\u4e0e\u5b8c\u6574\u4e2d\u6587\u89c6\u9891\u63d0\u793a\u8bcd\u3002\u7528\u4e8e\u7535\u5f71\u611f\u3001\u5f71\u89c6\u5206\u955c\u3001\u5bfc\u6f14\u6784\u56fe\u3001\u80f6\u7247\u6ee4\u955c\u8d28\u611f\u548c\u8272\u5f69\u98ce\u683c\u8bbe\u8ba1\u3002Cinematic image generation, storyboards, shot lists, AI directing, cinemat\u2026"
+    },
+    {
+      "id": "cinematic-film",
+      "source_type": "github",
+      "repo": "https://github.com/Moh4696/cinematic-skill.git",
+      "subpath": "skills/cinematic-film",
+      "ref": "",
+      "notes": "author installed from a local clone (~/Downloads/cinematic-skill); upstream mapped manually",
+      "name": "cinematic-film",
+      "description": "Makes narrated cinematic films entirely from code, on any subject\u2026"
+    },
+    {
+      "id": "claude-drawing",
+      "source_type": "github",
+      "repo": "https://github.com/cloveric/claude-drawing-skill.git",
+      "subpath": ".",
+      "ref": "",
+      "notes": "needs numpy + Pillow; examples/ is ~150MB of samples, installer skips it via .packignore",
+      "name": "claude-drawing",
+      "description": "Claude \u7ed8\u56fe / Claude Drawing \u2014\u2014 \u4e0d\u501f\u52a9\u4efb\u4f55\u751f\u56fe\u6a21\u578b\uff0c\u7531 Claude \u7528\u4ee3\u7801\u4e00\u7b14\u4e00\u7b14\u300c\u753b\u300d\u51fa\u56fe\u7247\uff08\u7a0b\u5e8f\u5316\u7ed8\u753b\uff09\u3002\u5185\u7f6e\u516b\u5341\u4e09\u79cd\u753b\u98ce\uff1a\u4e2d\u56fd\u6c34\u58a8\u3001\u6c34\u5f69\u3001\u526a\u7eb8\u62fc\u8d34\u3001\u97e9\u56fd\u5f69\u94c5\u3001\u65e5\u672c\u52a8\u6f2b\u3001\u7f16\u8f91\u98ce\u624b\u7ed8\uff08Riso\uff09\u3001\u6cb9\u753b\u539a\u6d82\uff08\u68b5\u9ad8\u5f0f\u6d41\u5411\u7b14\u89e6+\u989c\u6599\u6d6e\u96d5\u6253\u5149\uff09\u3001\u6d6e\u4e16\u7ed8\u6728\u7248\u753b\uff08\u6655\u8272\u3001\u6728\u7eb9\u3001\u58a8\u7ebf\u4e3b\u7248\u3001\u9752\u6d77\u6ce2\uff09\u3001\u50cf\u7d20\u98ce\uff08\u4f4e\u5206\u8fa8\u7387+Bayer \u6296\u52a8+\u50cf\u7d20\u5b57\u4f53\u2026"
+    },
+    {
+      "id": "directing-stickman-videos",
+      "source_type": "github",
+      "repo": "https://github.com/doorlessai/stickman-video-director.git",
+      "subpath": "skills/directing-stickman-videos",
+      "ref": "",
+      "notes": "author installed from a local clone (~/Downloads/stickman-video-director); upstream mapped manually",
+      "name": "directing-stickman-videos",
+      "description": "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok a\u2026"
+    },
+    {
+      "id": "explainer-video",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/explainer-video",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "explainer-video",
+      "description": "This skill should be used when the user asks to \"make an explainer video\", \"a 30-second explainer\" (any request for an N-second explainer is a video, even without the word), \"turn \u2026"
+    },
+    {
+      "id": "figma-designer",
+      "source_type": "github",
+      "repo": "https://github.com/elayadesign/ai-design-skills.git",
+      "subpath": "skills/figma-designer",
+      "ref": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "notes": "",
+      "name": "figma-designer",
+      "description": "Design inside Figma the way this designer does: real variables, text styles, auto layout and components, on a fixed visual system (Tailwind type and radius scale, spacing tokens, t\u2026"
+    },
+    {
+      "id": "fingerprint",
+      "source_type": "github",
+      "repo": "https://github.com/shinyobjectz/raea-skills.git",
+      "subpath": "skills/fingerprint",
+      "ref": "",
+      "notes": "special: bin-wrappers",
+      "name": "fingerprint",
+      "description": "Keep a brand's or a concept's taste as one fingerprint file: its brand card and kit, references to match and to avoid, rules, and its swipe graph, which maps what a set of TikTok, \u2026"
+    },
+    {
+      "id": "grok-cli",
+      "source_type": "vendored",
+      "repo": "",
+      "subpath": ".",
+      "ref": "",
+      "notes": "vendored from .config/opencode/skills/grok-cli; upstream: local/personal \u2014 wraps the local `grok` CLI; licence: personal",
+      "name": "grok-cli",
+      "description": "Use the locally installed xAI Grok CLI (`grok`, also `agent`/`gork`) \u2014 the unified Grok Build agent \u2014 for headless one-shot prompts, interactive coding sessions, subagents, worktre\u2026"
+    },
+    {
+      "id": "huashu-art-motion",
+      "source_type": "github",
+      "repo": "https://github.com/alchaincyf/huashu-art-motion.git",
+      "subpath": ".",
+      "ref": "",
+      "notes": "author installed from a local clone (~/Downloads/huashu-art-motion); upstream mapped manually",
+      "name": "huashu-art-motion",
+      "description": "\u827a\u672f\u4e0e\u89c6\u9891\u52a8\u753b\uff1a\u62c6\u89e3\u590d\u523b\u52a8\u753b\uff1b36\u79cd\u65e2\u6709\u5b9e\u505a\u98ce\u683c\uff0b16\u79cd\u53ef\u8fc1\u79fb\u7814\u7a76\u914d\u65b9\uff1b9\u79cd\u89e3\u8bf4\u52a8\u753b\u8bed\u6cd5\uff0c8\u79cd\u53ef\u6309\u53e3\u64ad\u53c2\u6570\u6e32\u7247\u6bb5\uff1b\u542b\u53e3\u64ad\u6574\u7247\u53c2\u8003\u4ee3\u7801\u53ca\u6846\u666f\u68c0\u67e5\uff1b\u4eba\u7528AI\u751f\u5e27\uff1b\u53ef\u9009\u5df2\u6709\u5f55\u97f3\u3001\u7cfb\u7edf\u58f0\u97f3\u4e0e\u8bed\u97f3\u590d\u523b\uff0c\u6309\u9700\u914d\u7f6e\u3002"
+    },
+    {
+      "id": "huashu-design",
+      "source_type": "github",
+      "repo": "https://github.com/alchaincyf/huashu-design.git",
+      "subpath": ".",
+      "ref": "",
+      "notes": "skip node_modules at install",
+      "name": "huashu-design",
+      "description": "\u82b1\u53d4Design\u2014\u2014\u7528HTML\u505a\u9ad8\u4fdd\u771f\u539f\u578b\u3001\u5e7b\u706f\u7247\u3001\u52a8\u753b\u3001\u53ef\u89c6\u5316\u4e0e\u4e13\u5bb6\u8bc4\u5ba1\u3002\u4efb\u4f55\u65b0\u8bbe\u8ba1100%\u5148\u51fa\u4e09\u4e2a\u65b9\u5411\u521d\u7a3f\u7ed9\u7528\u6237\u9009\uff08\u6307\u5b9a\u98ce\u683c/\u54c1\u724c\u4e5f\u4e0d\u8c41\u514d\uff09\uff0c\u9009\u5b9a\u540e\u624d\u6267\u884c\u3002\u89e6\u53d1\u8bcd\uff1a\u505a\u539f\u578b\u3001App\u539f\u578b\u3001\u5fae\u4fe1\u5c0f\u7a0b\u5e8f\u3001App Store\u5ba3\u4f20\u56fe/\u5546\u5e97\u622a\u56fe\u3001PPT\u3001\u5e7b\u706f\u7247\u3001\u52a8\u753b\u3001\u8bbe\u8ba1\u98ce\u683c\u3001\u8bc4\u5ba1\u3001\u505a\u4e2aHTML\u9875\u9762\u3001UI mockup\u3001\u5bfc\u51faMP4/GIF\u3001\u505a\u4e2a\u597d\u770b\u7684\u3002\u751f\u4ea7\u7ea7Web A\u2026"
+    },
+    {
+      "id": "hyperframes",
+      "source_type": "github",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/hyperframes",
+      "ref": "",
+      "notes": "",
+      "name": "hyperframes",
+      "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, tit\u2026"
+    },
+    {
+      "id": "hyperframes-cli",
+      "source_type": "github",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/hyperframes-cli",
+      "ref": "",
+      "notes": "",
+      "name": "hyperframes-cli",
+      "description": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures."
+    },
+    {
+      "id": "hyperframes-registry",
+      "source_type": "github",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/hyperframes-registry",
+      "ref": "",
+      "notes": "",
+      "name": "hyperframes-registry",
+      "description": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves\u2026"
+    },
+    {
+      "id": "javascript-animation",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/javascript-animation",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "javascript-animation",
+      "description": "This skill should be used when the user asks to \"draw every frame in JavaScript\", \"make an animation with no image assets\", \"animate this in code / on a canvas\", \"make a hand-drawn\u2026"
+    },
+    {
+      "id": "landing-page-design",
+      "source_type": "github",
+      "repo": "https://github.com/elayadesign/ai-design-skills.git",
+      "subpath": "skills/landing-page-design",
+      "ref": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "notes": "",
+      "name": "landing-page-design",
+      "description": "Complete system for building high converting landing pages: intake questions, page structure, layout selection, conversion copywriting, SEO, plus strict visual rules for typography\u2026"
+    },
+    {
+      "id": "loop",
+      "source_type": "builtin-excluded",
+      "repo": "",
+      "subpath": ".",
+      "ref": "",
+      "notes": "Grok built-in ( ~/.grok/managed-skills ), synced by Grok itself; not installed by this pack.",
+      "name": "loop",
+      "description": ""
+    },
+    {
+      "id": "lower-thirds",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/lower-thirds",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "lower-thirds",
+      "description": "Make animated lower thirds and other broadcast overlays (name straps, corner bugs, subscribe reminders, scripture or song titles) as transparent video files, drawn frame by frame i\u2026"
+    },
+    {
+      "id": "media-use",
+      "source_type": "github",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/media-use",
+      "ref": "",
+      "notes": "",
+      "name": "media-use",
+      "description": "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - w\u2026"
+    },
+    {
+      "id": "mediastudio",
+      "source_type": "vendored",
+      "repo": "",
+      "subpath": ".",
+      "ref": "",
+      "notes": "vendored from .config/opencode/skills/mediastudio; upstream: local/personal \u2014 needs the author's ~/Downloads/mediastudio project + VoiceStudio/MuAPI; licence: personal",
+      "name": "mediastudio",
+      "description": "Generate a narrated short video from a user prompt by running VoiceStudio TTS and MuAPI / Open Generative AI image generation in parallel, then composing the result with ffmpeg."
+    },
+    {
+      "id": "motion-art-direction",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/motion-art-direction",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "motion-art-direction",
+      "description": "This skill should be used when the user asks to \"direct a motion graphics video\", \"do creative/art direction for a video\", \"define a motion language\", \"set the tone and pacing\", \"m\u2026"
+    },
+    {
+      "id": "motion-design",
+      "source_type": "github",
+      "repo": "https://github.com/LottieFiles/motion-design-skill.git",
+      "subpath": "skills/motion-design",
+      "ref": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "notes": "",
+      "name": "motion-design",
+      "description": ">"
+    },
+    {
+      "id": "raea",
+      "source_type": "github",
+      "repo": "https://github.com/shinyobjectz/raea-skills.git",
+      "subpath": "skills/raea",
+      "ref": "",
+      "notes": "needs the raea CLI/engine from the same repo family",
+      "name": "raea",
+      "description": "Make video, motion graphics, games and 3D scenes with raea, the Render Anything Engine, by writing React/TypeScript compositions with raea and rendering them on the GPU with the ra\u2026"
+    },
+    {
+      "id": "remotion-video",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/remotion-video",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "remotion-video",
+      "description": "This skill should be used when the user asks to \"make a video with Remotion\", \"create a programmatic/data-driven video in React\", \"render an MP4/GIF from code\", \"animate with useCu\u2026"
+    },
+    {
+      "id": "repo-launch-video",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/repo-launch-video",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "repo-launch-video",
+      "description": "Make a short launch or release video for a software project from its own repository\u2026"
+    },
+    {
+      "id": "reverse-any-video",
+      "source_type": "github",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/reverse-any-video",
+      "ref": "",
+      "notes": "",
+      "name": "reverse-any-video",
+      "description": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame\u2026"
+    },
+    {
+      "id": "showtime",
+      "source_type": "github",
+      "repo": "https://github.com/FavioVazquez/showtime.git",
+      "subpath": "skills/showtime",
+      "ref": "",
+      "notes": "author installed from a local clone (~/Downloads/showtime); upstream mapped manually",
+      "name": "showtime",
+      "description": "Use when the user wants a video made, edited or finished: a launch or promo, product demo, explainer, trailer or teaser, tutorial or walkthrough, screen-recording demo, social shor\u2026"
+    },
+    {
+      "id": "style-sampling",
+      "source_type": "github",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "subpath": "skills/style-sampling",
+      "ref": "",
+      "notes": "",
+      "name": "style-sampling",
+      "description": "Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic\u2026"
+    },
+    {
+      "id": "swipe-graph",
+      "source_type": "github",
+      "repo": "https://github.com/shinyobjectz/raea-skills.git",
+      "subpath": "skills/swipe-graph",
+      "ref": "",
+      "notes": "special: bin-wrappers",
+      "name": "swipe-graph",
+      "description": "A swipe graph is now a component of a fingerprint: this skill only points to the fingerprint skill, which builds, keeps and draws swipe graphs (the `swipe` command is unchanged)\u2026"
+    },
+    {
+      "id": "talking-head-b-roll",
+      "source_type": "github",
+      "repo": "https://github.com/iart-ai/motion-skills.git",
+      "subpath": "skills/talking-head-b-roll",
+      "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "notes": "",
+      "name": "talking-head-b-roll",
+      "description": "Add b-roll motion graphics to a talking-head video\u2026"
+    },
+    {
+      "id": "threejs",
+      "source_type": "vendored",
+      "repo": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "subpath": ".",
+      "ref": "",
+      "notes": "vendored from .claude/skills/threejs; upstream: https://github.com/gamedev-skills/awesome-gamedev-agent-skills; licence: Apache-2.0",
+      "name": "threejs",
+      "description": "Plain three.js r187 scenes: setup (import maps, renderer, camera, animation loop, resize, controls, WebGPU renderer), glTF and GLB loading with Draco, Meshopt and KTX2 and animatio\u2026"
+    },
+    {
+      "id": "ultimate-video-editor",
+      "source_type": "vendored",
+      "repo": "",
+      "subpath": ".",
+      "ref": "",
+      "notes": "vendored from .config/opencode/skills/ultimate-video-editor; upstream: local copy, no single upstream found; licence: see vendored folder",
+      "name": "ultimate-video-editor",
+      "description": ">"
+    },
+    {
+      "id": "video-decompiler",
+      "source_type": "vendored",
+      "repo": "https://github.com/JimGHTB12/video-decompiler",
+      "subpath": ".",
+      "ref": "",
+      "notes": "vendored from .claude/skills/video-decompiler; upstream: https://github.com/JimGHTB12/video-decompiler; licence: MIT (library/ assets: see vendored NOTICE)",
+      "name": "video-decompiler",
+      "description": "Make a short product film (a launch film, a demo, a brand film) as raea code, from a brief or from a film you were handed (\\\"make me one like this\\\")\u2026"
+    },
+    {
+      "id": "vox-explainer",
+      "source_type": "github",
+      "repo": "https://github.com/CK42BB/vox-explainer-skill.git",
+      "subpath": ".",
+      "ref": "",
+      "notes": "needs ATLASCLOUD_API_KEY",
+      "name": "vox-explainer",
+      "description": "End-to-end pipeline for producing Vox-style explainer videos from a single topic prompt\u2026"
+    }
+  ]
+}
