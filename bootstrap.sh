@@ -69,8 +69,12 @@ fi
 if [ -z "$SCRIPT_DIR" ]; then
   # Default: this repo. Override with AGENT_SKILLS_PACK_REPO=<url> or a
   # first positional argument (e.g. a fork) if you ever need to.
-  REPO_URL="${AGENT_SKILLS_PACK_REPO:-${1:-}}"
-  case "${1:-}" in -*) ;; *) [ -n "${1:-}" ] && shift ;; esac
+  REPO_URL="${AGENT_SKILLS_PACK_REPO:-}"
+  case "${1:-}" in
+    -*) ;;                                        # first arg is a flag: use default repo
+    "") ;;                                        # no args: use default repo
+    *) [ -n "$REPO_URL" ] || REPO_URL="$1"; shift ;;  # first arg is a repo URL: consume it
+  esac
   [ -n "$REPO_URL" ] || REPO_URL="https://github.com/satyam539813/agent-skills-pack.git"
   command -v git >/dev/null 2>&1 || { echo "error: git is required for curl mode" >&2; exit 1; }
   CLONE_DIR="$(mktemp -d)/agent-skills-pack"
